@@ -1,0 +1,7 @@
+{
+  "date": "2027-03-15T08:00:00+01:00",
+  "since": "2026-12-01T00:00:00+01:00",
+  "confirmed": true,
+  "timeConfirmed": false,
+  "note": "The 2027 UTME runs 15 to 25 March 2027. Your exam slip shows your own date, time and centre."
+}
