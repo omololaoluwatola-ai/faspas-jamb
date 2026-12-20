@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a4fc4">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>New password — F.A.S.P.A.S</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#03050d; --bg-1:#070d1e; --bg-2:#0d1730;
+  --panel:#0f1c3a; --line:#1e3260; --line-bright:#2f4d8f;
+  --flame:#2f8fff; --flame-2:#6fc6ff; --flame-3:#bfeaff; --flame-deep:#0a4fc4;
+  --text:#eaf3ff; --muted:#7d92ba; --fail:#ff5470;
+  --radius:18px; --radius-sm:12px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  background:var(--bg-0); color:var(--text); font-family:'Exo 2',sans-serif;
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  padding:24px 16px;
+}
+.wrap{width:100%; max-width:380px;}
+.hero-mark{
+  width:76px; height:76px; border-radius:20px; margin:0 auto 16px;
+  background:linear-gradient(155deg, var(--flame-deep) 0%, var(--flame) 55%, var(--flame-3) 100%);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Orbitron',sans-serif; font-weight:900; font-size:2.2rem; color:#03101f;
+  box-shadow:0 0 40px rgba(47,143,255,0.5);
+}
+.title{
+  font-family:'Orbitron',sans-serif; font-weight:900; font-size:1.5rem; text-align:center;
+  letter-spacing:1px; margin-bottom:6px;
+}
+.sub{ text-align:center; color:var(--muted); font-size:0.86rem; margin-bottom:26px; }
+
+.card{
+  background:linear-gradient(180deg, var(--panel), var(--bg-1));
+  border:1px solid var(--line); border-radius:var(--radius); padding:22px 20px;
+}
+
+.google-btn{
+  width:100%; display:flex; align-items:center; justify-content:center; gap:10px;
+  background:#fff; color:#1f1f1f; border:none; border-radius:var(--radius-sm);
+  padding:14px; font-family:'Exo 2',sans-serif; font-weight:600; font-size:0.95rem;
+  cursor:pointer; transition:transform .12s ease;
+}
+.google-btn:active{ transform:scale(0.97); }
+.google-btn svg{ width:20px; height:20px; }
+
+.divider{ display:flex; align-items:center; gap:12px; margin:20px 0; color:var(--muted); font-size:0.78rem; }
+.divider::before, .divider::after{ content:""; flex:1; height:1px; background:var(--line); }
+
+.field{
+  width:100%; padding:14px; margin-bottom:12px;
+  background:var(--bg-2); border:1px solid var(--line); border-radius:var(--radius-sm);
+  color:var(--text); font-family:'Exo 2',sans-serif; font-size:0.94rem;
+}
+.field:focus{ outline:none; border-color:var(--flame); }
+.field::placeholder{ color:var(--muted); }
+
+.submit-btn{
+  width:100%; padding:14px; margin-top:4px;
+  background:linear-gradient(90deg, var(--flame-deep), var(--flame));
+  border:none; border-radius:var(--radius-sm); color:#03101f;
+  font-family:'Orbitron',sans-serif; font-weight:700; font-size:0.92rem;
+  cursor:pointer; transition:transform .12s ease;
+}
+.submit-btn:active{ transform:scale(0.97); }
+.submit-btn:disabled{ opacity:0.5; }
+
+.toggle-mode{
+  text-align:center; margin-top:16px; font-size:0.86rem; color:var(--muted);
+}
+.toggle-mode a{ color:var(--flame-2); text-decoration:none; font-weight:600; cursor:pointer; }
+
+.error-msg{
+  display:none; background:rgba(255,84,112,0.12); border:1px solid var(--fail);
+  color:var(--fail); font-size:0.82rem; padding:10px 12px; border-radius:10px;
+  margin-bottom:14px;
+}
+.error-msg.show{ display:block; }
+
+.signup-only{ display:none; }
+.signup .signup-only{ display:block; }
+.field-label{ font-size:0.78rem; color:var(--muted); margin:2px 0 8px; font-weight:600; letter-spacing:.3px; }
+.class-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+.class-opt{ position:relative; }
+.class-opt input{ position:absolute; opacity:0; inset:0; width:100%; height:100%; cursor:pointer; margin:0; }
+.class-opt span{
+  display:block; text-align:center; padding:12px 4px; border-radius:var(--radius-sm);
+  background:var(--bg-2); border:1px solid var(--line); color:var(--muted);
+  font-weight:600; font-size:0.86rem; transition:all .12s ease;
+}
+.class-opt input:checked + span{ border-color:var(--flame); color:var(--text); background:rgba(47,143,255,0.16); }
+.class-opt input:focus-visible + span{ outline:2px solid var(--flame-2); }
+.info-msg{
+  display:none; background:rgba(47,143,255,0.12); border:1px solid var(--flame);
+  color:var(--flame-3); font-size:0.82rem; padding:10px 12px; border-radius:10px; margin-bottom:14px;
+}
+.info-msg.show{ display:block; }
+.pw{ position:relative; }
+.pw .field{ padding-right:48px; }
+.eye{ position:absolute; right:6px; top:6px; width:40px; height:40px; background:none; border:none; color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:center; border-radius:10px; }
+.eye svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.eye .off{ display:none; }
+.eye.on .off{ display:block; } .eye.on .open{ display:none; } .eye.on{ color:var(--flame-2); }
+.forgot{ text-align:right; margin:-4px 2px 14px; font-size:.82rem; }
+.forgot a{ color:var(--flame-2); cursor:pointer; font-weight:600; }
+.card.signup .forgot, .card.forgotmode .forgot{ display:none; }
+.card.forgotmode .pw, .card.forgotmode .signup-only{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero-mark">F</div>
+  <div class="title">F.A.S.P.A.S</div>
+  <div class="sub" id="subText">Set a new password</div>
+  <div class="card">
+    <div class="error-msg" id="errorMsg"></div>
+    <div class="info-msg" id="infoMsg"></div>
+    <form id="f" style="display:none">
+      <div class="pw">
+        <input type="password" class="field" id="p1" placeholder="New password" required minlength="6" autocomplete="new-password">
+        <button type="button" class="eye" id="eyeBtn" aria-label="Show password">
+          <svg class="open" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.6 9.6 0 0 1 12 5c6.5 0 10.5 7 10.5 7a17 17 0 0 1-3.2 3.9M6.5 7.6A16.6 16.6 0 0 0 1.5 12S5.5 19 12 19c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+        </button>
+      </div>
+      <input type="password" class="field" id="p2" placeholder="Type it again" required minlength="6" autocomplete="new-password">
+      <button type="submit" class="submit-btn" id="saveBtn">Save new password</button>
+    </form>
+    <div class="info-msg show" id="wait">Checking your link…</div>
+    <div class="toggle-mode" id="backRow" style="display:none"><a href="login.html">Back to log in</a></div>
+  </div>
+</div>
+<script type="module">
+  import { supabase } from './supabase-config.js';
+  const $ = id => document.getElementById(id);
+  const err = m => { $('infoMsg').classList.remove('show'); $('errorMsg').textContent = m; $('errorMsg').classList.add('show'); };
+
+  $('eyeBtn').addEventListener('click', () => {
+    const show = $('p1').type === 'password';
+    $('p1').type = show ? 'text' : 'password'; $('p2').type = show ? 'text' : 'password';
+    $('eyeBtn').classList.toggle('on', show);
+  });
+
+  // The reset email link brings the login tokens in the address after the # sign.
+  async function openFromLink(){
+    const h = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+    const q = new URLSearchParams(location.search);
+    if (h.get('error_description') || q.get('error_description')) return false;
+    const at = h.get('access_token'), rt = h.get('refresh_token');
+    if (at && rt && h.get('type') === 'recovery') {
+      const { error } = await supabase.auth.setSession({ access_token: at, refresh_token: rt });
+      history.replaceState(null, '', location.pathname);
+      return !error;
+    }
+    return false;
+  }
+
+  (async () => {
+    let ok = false;
+    try { ok = await openFromLink(); } catch (e) { ok = false; }
+    $('wait').style.display = 'none';
+    if (!ok) {
+      err('This link has expired or was already used. Request a new one from the login page.');
+      $('backRow').style.display = 'block';
+      return;
+    }
+    $('f').style.display = 'block';
+  })();
+
+  $('f').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('errorMsg').classList.remove('show');
+    const a = $('p1').value, b = $('p2').value;
+    if (a.length < 6) { err('Password should be at least 6 characters.'); return; }
+    if (a !== b) { err('The two passwords are not the same.'); return; }
+    $('saveBtn').disabled = true;
+    try {
+      const { error } = await supabase.auth.updateUser({ password: a });
+      if (error) throw error;
+      $('f').style.display = 'none';
+      $('infoMsg').textContent = 'Password changed. Taking you in…';
+      $('infoMsg').classList.add('show');
+      setTimeout(() => { location.replace('index.html'); }, 1200);
+    } catch (ex) {
+      const m = ((ex && ex.message) || '').toLowerCase();
+      err(m.includes('same') ? 'Choose a password different from your old one.' : (m.includes('fetch') || m.includes('network')) ? 'No connection. Check your data and try again.' : 'Could not save the password. Request a new link and try again.');
+      $('saveBtn').disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
