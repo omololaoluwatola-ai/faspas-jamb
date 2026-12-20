@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a4fc4">
+<meta name="robots" content="noindex">
+<title>Page not found — F.A.S.P.A.S</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#03050d; --panel:#0f1c3a; --line:#1b2e5c; --text:#eaf2ff; --muted:#8aa0cc; --flame:#2f8fff; --flame2:#7ec0ff; }
+*{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+body{
+  min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px 16px;
+  background:radial-gradient(900px 500px at 50% -10%, rgba(47,143,255,.22), transparent 60%), var(--bg);
+  color:var(--text); font-family:'Exo 2',system-ui,sans-serif; text-align:center;
+}
+.wrap{ width:100%; max-width:380px; }
+.mark{
+  width:76px; height:76px; border-radius:20px; margin:0 auto 20px;
+  background:linear-gradient(155deg,#0a4fc4,#2f8fff 55%,#bfe0ff);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Orbitron',sans-serif; font-weight:900; font-size:2.2rem; color:#03101f;
+  box-shadow:0 0 40px rgba(47,143,255,.5);
+}
+.code{
+  font-family:'Orbitron',sans-serif; font-weight:900; font-size:5.2rem; line-height:1; letter-spacing:4px;
+  background:linear-gradient(120deg,#2f8fff,#bfe0ff,#2f8fff); background-size:200% 100%;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:sweep 4s linear infinite;
+}
+@keyframes sweep{ to{ background-position:-200% 0; } }
+h1{ font-family:'Orbitron',sans-serif; font-size:1.15rem; margin:14px 0 8px; letter-spacing:.5px; }
+p{ color:var(--muted); font-size:.92rem; line-height:1.55; margin-bottom:26px; }
+.btn{
+  display:block; width:100%; padding:15px; margin-bottom:10px; border-radius:14px; text-decoration:none;
+  font-weight:700; font-size:.95rem;
+}
+.btn.main{ background:linear-gradient(110deg,#0a4fc4,#2f8fff); color:#03101f; box-shadow:0 8px 24px rgba(47,143,255,.3); }
+.btn.alt{ border:1px solid var(--line); color:var(--flame2); background:rgba(15,28,58,.6); }
+.btn:active{ transform:scale(.97); }
+@media (prefers-reduced-motion:reduce){ .code{ animation:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mark">F</div>
+  <div class="code">404</div>
+  <h1>Page not found</h1>
+  <p>The link you followed does not exist or has moved. Let's get you back to practising.</p>
+  <a class="btn main" href="/">Go to Home</a>
+  <a class="btn alt" href="/subjects.html">Practice Topics</a>
+  <a class="btn alt" href="/fullcbt.html">Full CBT</a>
+</div>
+</body>
+</html>
